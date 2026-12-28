@@ -82,7 +82,7 @@ public final class MatchManager {
 		Match existing = MATCHES.get(table);
 		if (existing != null) {
 			if (existing.isPlayer(player.getUUID())) {
-				ChessNetworking.sendSnapshot(player, existing);
+				ChessNetworking.sendSnapshot(player, existing, true);
 				say(player, describe(existing));
 			} else {
 				say(player, "За этим столом уже идёт партия.");
@@ -113,7 +113,7 @@ public final class MatchManager {
 				|| other.player().id().equals(seat.player().id()));
 		Match match = Match.start(table, seat.player(), ref, seat.time(), true, true, now());
 		MATCHES.put(table, match);
-		changed(player.level().getServer(), match, "Партия началась!");
+		changed(player.level().getServer(), match, "Партия началась!", true);
 	}
 
 	/** Отменяет без результата партию, в которую соперник не вернулся после рестарта. */
@@ -128,9 +128,14 @@ public final class MatchManager {
 
 	/** Рассылает новое состояние после действия; законченную партию убирает. */
 	public static void changed(MinecraftServer server, Match match, String message) {
+		changed(server, match, message, false);
+	}
+
+	// обычные ходы (пустое message) в чат не пишутся: их видно на доске
+	private static void changed(MinecraftServer server, Match match, String message, boolean open) {
 		for (ServerPlayer player : online(server, match)) {
-			ChessNetworking.sendSnapshot(player, match);
-			say(player, message + " " + describe(match));
+			ChessNetworking.sendSnapshot(player, match, open);
+			if (!message.isEmpty()) say(player, message + " " + describe(match));
 		}
 		if (match.game().isOver()) {
 			MATCHES.remove(match.table());
@@ -220,7 +225,7 @@ public final class MatchManager {
 		markDirty();
 		for (ServerPlayer other : online(server, match)) {
 			if (other == player) continue;
-			ChessNetworking.sendSnapshot(other, match);
+			ChessNetworking.sendSnapshot(other, match, false);
 			say(other, player.getName().getString() + " отключился. " + describe(match));
 		}
 	}

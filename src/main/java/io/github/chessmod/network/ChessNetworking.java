@@ -30,7 +30,7 @@ public final class ChessNetworking {
 		});
 	}
 
-	public static void sendSnapshot(ServerPlayer player, Match match) {
+	public static void sendSnapshot(ServerPlayer player, Match match, boolean open) {
 		if (!ServerPlayNetworking.canSend(player, SnapshotPayload.TYPE)) return;
 		long now = MatchManager.now();
 		Game game = match.game();
@@ -47,7 +47,10 @@ public final class ChessNetworking {
 				index(match.runningClock()), match.paused(),
 				index(match.drawOffer()), index(match.takebackOffer()),
 				result == null ? -1 : index(result.winner()),
-				result == null ? "" : result.reason().name()));
+				result == null ? "" : result.reason().name(),
+				match.solo() ? 2 : match.white().id().equals(player.getUUID()) ? 0 : 1,
+				game.moves().isEmpty() ? "" : game.moves().getLast().toString(),
+				match.time().timed(), match.takebackAllowed(), open));
 	}
 
 	private static int index(Side side) {

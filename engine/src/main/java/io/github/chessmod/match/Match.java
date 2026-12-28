@@ -54,6 +54,7 @@ public final class Match {
 	public TimeControl time() { return time; }
 	public boolean hints() { return hints; }
 	public Game game() { return game; }
+	public boolean takebackAllowed() { return takebackAllowed; }
 	public Side drawOffer() { return drawOffer; }
 	public Side takebackOffer() { return takebackOffer; }
 	public Side runningClock() { return clock.running(); }
