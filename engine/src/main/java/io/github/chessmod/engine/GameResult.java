@@ -3,7 +3,7 @@ package io.github.chessmod.engine;
 /** winner == null означает ничью. */
 public record GameResult(Side winner, Reason reason) {
 	public enum Reason {
-		CHECKMATE, RESIGNATION, TIMEOUT,
+		CHECKMATE, RESIGNATION, TIMEOUT, ABANDONED,
 		STALEMATE, AGREEMENT, FIFTY_MOVES, THREEFOLD_REPETITION, INSUFFICIENT_MATERIAL, TIMEOUT_VS_INSUFFICIENT
 	}
 

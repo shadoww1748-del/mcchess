@@ -77,6 +77,11 @@ public final class Game {
 		finish(new GameResult(side.opposite(), GameResult.Reason.RESIGNATION));
 	}
 
+	/** Игрок side не вернулся после отключения. */
+	public void abandon(Side side) {
+		finish(new GameResult(side.opposite(), GameResult.Reason.ABANDONED));
+	}
+
 	/** Согласие обоих игроков проверяет сервер. */
 	public void agreeDraw() {
 		finish(new GameResult(null, GameResult.Reason.AGREEMENT));

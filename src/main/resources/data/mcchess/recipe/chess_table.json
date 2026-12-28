@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QBQ",
+    "PPP",
+    "P P"
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "B": "minecraft:black_dye",
+    "P": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "mcchess:chess_table",
+    "count": 1
+  }
+}
